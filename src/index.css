@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shadow Town FiveM Server Design System */
+
+@layer base {
+  :root {
+    /* Shadow Town Brand Colors */
+    --st-blue: 198 89% 47%; /* #0ea5e9 */
+    --st-blue-light: 198 89% 55%;
+    --st-blue-dark: 198 89% 40%;
+    --st-dark: 220 50% 5%; /* #0b0f14 */
+    --st-gray: 215 25% 11%; /* #111827 */
+    --st-gray-light: 215 25% 15%;
+    
+    /* Light theme (fallback) */
+    --background: var(--st-dark);
+    --foreground: 0 0% 98%;
+    
+    --card: var(--st-gray);
+    --card-foreground: 0 0% 98%;
+    
+    --popover: var(--st-gray);
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: var(--st-blue);
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: var(--st-gray-light);
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: var(--st-gray-light);
+    --muted-foreground: 0 0% 70%;
+    
+    --accent: var(--st-blue-dark);
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: var(--st-gray-light);
+    --input: var(--st-gray-light);
+    --ring: var(--st-blue);
+    
+    --radius: 1rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--st-blue)), hsl(var(--st-blue-dark)));
+    --gradient-dark: linear-gradient(135deg, hsl(var(--st-dark)), hsl(var(--st-gray)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--st-gray)), hsl(var(--st-gray-light)));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--st-blue) / 0.3);
+    --shadow-card: 0 10px 30px -10px hsl(var(--st-dark) / 0.5);
+    --shadow-elegant: 0 20px 25px -5px hsl(var(--st-dark) / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  /* Dark theme (default for Shadow Town) */
+  .dark {
+    --background: var(--st-dark);
+    --foreground: 0 0% 98%;
+    
+    --card: var(--st-gray);
+    --card-foreground: 0 0% 98%;
+    
+    --popover: var(--st-gray);
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: var(--st-blue);
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: var(--st-gray-light);
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: var(--st-gray-light);
+    --muted-foreground: 0 0% 70%;
+    
+    --accent: var(--st-blue-dark);
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: var(--st-gray-light);
+    --input: var(--st-gray-light);
+    --ring: var(--st-blue);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  [dir="ltr"] {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Custom button variants for Shadow Town */
+  .btn-shadow-town {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground 
+           hover:shadow-[var(--shadow-glow)] transition-all duration-300 
+           rounded-2xl font-semibold px-6 py-3;
+  }
+  
+  .btn-ghost-glow {
+    @apply border border-primary/30 bg-primary/10 text-primary 
+           hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--shadow-glow)]
+           transition-all duration-300 rounded-2xl font-semibold px-6 py-3;
+  }
+  
+  /* Card styles */
+  .card-shadow-town {
+    @apply bg-card/50 backdrop-blur-sm border border-border/50 
+           rounded-2xl p-6 shadow-[var(--shadow-card)]
+           hover:shadow-[var(--shadow-elegant)] transition-all duration-300;
+  }
+  
+  .card-glow {
+    @apply bg-gradient-to-br from-card to-card/80 border border-primary/20
+           rounded-2xl p-6 shadow-[var(--shadow-card)]
+           hover:border-primary/40 hover:shadow-[var(--shadow-glow)]
+           transition-all duration-300;
+  }
+  
+  /* Text glow effect */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--st-blue) / 0.5);
+  }
+  
+  /* Animated gradient background */
+  .bg-animated-gradient {
+    background: linear-gradient(-45deg, 
+      hsl(var(--st-dark)), 
+      hsl(var(--st-gray)), 
+      hsl(var(--st-blue) / 0.1), 
+      hsl(var(--st-dark))
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+  
+  /* Hero section specific */
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--st-blue) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(var(--st-blue) / 0.05) 0%, transparent 50%);
+  }
+  
+  /* Status indicators */
+  .status-online {
+    @apply bg-green-500 text-white;
+    box-shadow: 0 0 15px rgb(34 197 94 / 0.5);
+  }
+  
+  .status-offline {
+    @apply bg-red-500 text-white;
+    box-shadow: 0 0 15px rgb(239 68 68 / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--st-blue) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--st-blue) / 0.6); }
+  }
+  
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-slide-up {
+    animation: slideInUp 0.6s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  /* RTL-specific utilities */
+  .rtl\:text-right[dir="rtl"] {
+    text-align: right;
+  }
+  
+  .rtl\:text-left[dir="rtl"] {
+    text-align: left;
+  }
+}

@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MILITARY
+  USER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  submissions Submission[]
+  payments  Payment[]
+}
+
+model Submission {
+  id        String   @id @default(cuid())
+  type      String
+  payload   Json
+  status    String   @default("submitted")
+  createdAt DateTime @default(now())
+  createdBy String?
+  user      User?    @relation(fields: [createdBy], references: [id])
+}
+
+model Payment {
+  id              String   @id @default(cuid())
+  stripeSessionId String   @unique
+  amount          Int
+  currency        String   @default("usd")
+  status          String
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id])
+  createdAt       DateTime @default(now())
+}
