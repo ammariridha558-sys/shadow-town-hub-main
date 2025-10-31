@@ -8,89 +8,91 @@
 
 @layer base {
   :root {
-    /* Shadow Town Brand Colors */
-    --st-blue: 198 89% 47%; /* #0ea5e9 */
-    --st-blue-light: 198 89% 55%;
-    --st-blue-dark: 198 89% 40%;
-    --st-dark: 220 50% 5%; /* #0b0f14 */
-    --st-gray: 215 25% 11%; /* #111827 */
-    --st-gray-light: 215 25% 15%;
+    /* Auto-École Brand Colors */
+    --ae-blue: 217 91% 60%; /* #2563eb - Professional blue */
+    --ae-blue-light: 217 91% 70%;
+    --ae-blue-dark: 217 91% 50%;
+    --ae-orange: 21 90% 48%; /* #f97316 - Vibrant orange for CTAs */
+    --ae-orange-light: 21 90% 58%;
     
-    /* Light theme (fallback) */
-    --background: var(--st-dark);
-    --foreground: 0 0% 98%;
+    /* Light theme (default for Auto-École) */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
     
-    --card: var(--st-gray);
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
     
-    --popover: var(--st-gray);
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
     
-    --primary: var(--st-blue);
+    --primary: var(--ae-blue);
     --primary-foreground: 0 0% 98%;
     
-    --secondary: var(--st-gray-light);
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
     
-    --muted: var(--st-gray-light);
-    --muted-foreground: 0 0% 70%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
     
-    --accent: var(--st-blue-dark);
+    --accent: var(--ae-orange);
     --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: var(--st-gray-light);
-    --input: var(--st-gray-light);
-    --ring: var(--st-blue);
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: var(--ae-blue);
     
-    --radius: 1rem;
+    --radius: 0.75rem;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--st-blue)), hsl(var(--st-blue-dark)));
-    --gradient-dark: linear-gradient(135deg, hsl(var(--st-dark)), hsl(var(--st-gray)));
-    --gradient-card: linear-gradient(145deg, hsl(var(--st-gray)), hsl(var(--st-gray-light)));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--ae-blue)), hsl(var(--ae-blue-dark)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--ae-blue)) 0%, hsl(var(--ae-blue-dark)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
     
     /* Shadows */
-    --shadow-glow: 0 0 40px hsl(var(--st-blue) / 0.3);
-    --shadow-card: 0 10px 30px -10px hsl(var(--st-dark) / 0.5);
-    --shadow-elegant: 0 20px 25px -5px hsl(var(--st-dark) / 0.3);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --shadow-card: 0 4px 20px -2px rgb(0 0 0 / 0.08);
+    --shadow-card-hover: 0 12px 30px -5px rgb(0 0 0 / 0.15);
     
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
-  /* Dark theme (default for Shadow Town) */
+  /* Dark theme */
   .dark {
-    --background: var(--st-dark);
+    --background: 222 47% 11%;
     --foreground: 0 0% 98%;
     
-    --card: var(--st-gray);
+    --card: 222 47% 15%;
     --card-foreground: 0 0% 98%;
     
-    --popover: var(--st-gray);
+    --popover: 222 47% 15%;
     --popover-foreground: 0 0% 98%;
     
-    --primary: var(--st-blue);
+    --primary: var(--ae-blue-light);
     --primary-foreground: 0 0% 98%;
     
-    --secondary: var(--st-gray-light);
+    --secondary: 217 33% 17%;
     --secondary-foreground: 0 0% 98%;
     
-    --muted: var(--st-gray-light);
-    --muted-foreground: 0 0% 70%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
     
-    --accent: var(--st-blue-dark);
+    --accent: var(--ae-orange-light);
     --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: var(--st-gray-light);
-    --input: var(--st-gray-light);
-    --ring: var(--st-blue);
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: var(--ae-blue-light);
   }
 }
 
@@ -101,84 +103,97 @@
   
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Cairo', 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   
   html {
     scroll-behavior: smooth;
   }
   
-  /* RTL Support */
-  [dir="rtl"] {
-    font-family: 'Cairo', sans-serif;
-  }
-  
-  [dir="ltr"] {
-    font-family: 'Inter', sans-serif;
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  /* Custom button variants for Shadow Town */
-  .btn-shadow-town {
-    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground 
-           hover:shadow-[var(--shadow-glow)] transition-all duration-300 
-           rounded-2xl font-semibold px-6 py-3;
+  /* Auto-École Button Styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90
+           shadow-md hover:shadow-lg transition-all duration-300 
+           rounded-lg font-semibold px-6 py-3;
   }
   
-  .btn-ghost-glow {
-    @apply border border-primary/30 bg-primary/10 text-primary 
-           hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--shadow-glow)]
-           transition-all duration-300 rounded-2xl font-semibold px-6 py-3;
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90
+           shadow-md hover:shadow-lg hover:scale-105
+           transition-all duration-300 rounded-lg font-semibold px-6 py-3;
   }
   
-  /* Card styles */
-  .card-shadow-town {
-    @apply bg-card/50 backdrop-blur-sm border border-border/50 
-           rounded-2xl p-6 shadow-[var(--shadow-card)]
-           hover:shadow-[var(--shadow-elegant)] transition-all duration-300;
+  .btn-outline {
+    @apply border-2 border-primary bg-transparent text-primary 
+           hover:bg-primary hover:text-primary-foreground
+           transition-all duration-300 rounded-lg font-semibold px-6 py-3;
   }
   
-  .card-glow {
-    @apply bg-gradient-to-br from-card to-card/80 border border-primary/20
-           rounded-2xl p-6 shadow-[var(--shadow-card)]
-           hover:border-primary/40 hover:shadow-[var(--shadow-glow)]
-           transition-all duration-300;
+  /* Card styles with hover effects */
+  .card-hover {
+    @apply bg-card border border-border rounded-xl p-6 
+           shadow-[var(--shadow-card)] 
+           hover:shadow-[var(--shadow-card-hover)] 
+           hover:-translate-y-2 hover:scale-[1.02]
+           transition-all duration-300 ease-out;
   }
   
-  /* Text glow effect */
-  .text-glow {
-    text-shadow: 0 0 20px hsl(var(--st-blue) / 0.5);
+  .card-service {
+    @apply bg-gradient-to-br from-card to-secondary/30 
+           border border-border rounded-xl p-8
+           shadow-[var(--shadow-card)]
+           hover:shadow-[var(--shadow-card-hover)]
+           hover:-translate-y-2
+           transition-all duration-300 ease-out
+           cursor-pointer;
   }
   
-  /* Animated gradient background */
-  .bg-animated-gradient {
+  .card-pricing {
+    @apply bg-card border-2 border-border rounded-xl p-8
+           shadow-[var(--shadow-card)]
+           hover:border-primary hover:shadow-[var(--shadow-card-hover)]
+           hover:scale-105
+           transition-all duration-300 ease-out;
+  }
+  
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--ae-blue)) 0%, 
+      hsl(var(--ae-blue-dark)) 100%
+    );
+  }
+  
+  /* Animated gradient overlay */
+  .gradient-overlay {
     background: linear-gradient(-45deg, 
-      hsl(var(--st-dark)), 
-      hsl(var(--st-gray)), 
-      hsl(var(--st-blue) / 0.1), 
-      hsl(var(--st-dark))
+      hsl(var(--ae-blue) / 0.9), 
+      hsl(var(--ae-blue-dark) / 0.9),
+      hsl(var(--ae-orange) / 0.8),
+      hsl(var(--ae-blue) / 0.9)
     );
     background-size: 400% 400%;
     animation: gradientShift 15s ease infinite;
   }
   
-  /* Hero section specific */
-  .hero-pattern {
+  /* Section with pattern */
+  .section-pattern {
     background-image: 
-      radial-gradient(circle at 25% 25%, hsl(var(--st-blue) / 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, hsl(var(--st-blue) / 0.05) 0%, transparent 50%);
-  }
-  
-  /* Status indicators */
-  .status-online {
-    @apply bg-green-500 text-white;
-    box-shadow: 0 0 15px rgb(34 197 94 / 0.5);
-  }
-  
-  .status-offline {
-    @apply bg-red-500 text-white;
-    box-shadow: 0 0 15px rgb(239 68 68 / 0.5);
+      radial-gradient(circle at 20% 30%, hsl(var(--ae-blue) / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(var(--ae-orange) / 0.05) 0%, transparent 50%);
   }
 }
 
